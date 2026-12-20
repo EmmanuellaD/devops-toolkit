@@ -1,3 +1,4 @@
+import sys
 from collections import Counter
 
 def count_errors(lines):
@@ -18,3 +19,23 @@ def summarize_log(path):
         "errors": count_errors(lines),
         "top_errors": top_errors(lines),
     }
+
+def main():
+    if len(sys.argv) != 3 or sys.argv[1] != "logs":
+        print("Usage: python3 opscheck.py logs <log_file>")
+        sys.exit(1)
+
+    path = sys.argv[2]
+    summary = summarize_log(path)
+
+
+    print(f"Log report for {path}")
+    print(f"Total lines: {summary['total']}")
+    print(f"Errors:      {summary['errors']}")
+    print("Top errors:")
+    for message, count in summary["top_errors"]:
+        print(f"  {count:>4}  {message}")
+
+
+if __name__ == "__main__":
+    main()
